@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <button onclick="enviar()">Enviar prueba</button>
+    <script>
+      async function enviar() {
+        const params = {
+          departamento: "Prueba",
+          municipio: "Prueba",
+          puestoVotacion: "Prueba",
+          mesa: "1",
+          nombreReportero: "Camilo",
+          observaciones: "Test",
+          candidatos: [{ nombre: "Candidato X", votos: "100" }],
+          fotoBase64: ""
+        };
+
+        try {
+          const response = await fetch("https://script.google.com/macros/s/AKfycbyz-J-I7ZQLi2X0OZICvyYlkKFb9H0HH2szBxRZ-Ru_UufpUe4Zbb6V06Qx6xwSHdTHQ/exec", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(params)
+          });
+
+          const result = await response.text();
+          alert("Respuesta: " + result);
+        } catch (error) {
+          alert("Error: " + error.message);
+        }
+      }
+    </script>
+  </body>
+</html>
